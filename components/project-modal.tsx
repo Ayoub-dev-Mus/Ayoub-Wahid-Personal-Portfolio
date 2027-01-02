@@ -16,6 +16,10 @@ export type ProjectModalLabels = {
   did: string;
   result: string;
   concept: string;
+  own: string;
+  client: string;
+  visitOwn: string;
+  idea: string;
 };
 
 const englishLabels = (): ProjectModalLabels => ({
@@ -26,6 +30,10 @@ const englishLabels = (): ProjectModalLabels => ({
   did: site.ui.whatIDid,
   result: site.ui.result,
   concept: site.ui.concept,
+  own: site.ui.own,
+  client: site.ui.client,
+  visitOwn: site.ui.visitConcept,
+  idea: site.ui.idea,
 });
 
 export function ProjectModal({ project, onClose, labels }: { project: Project; onClose: () => void; labels?: ProjectModalLabels }) {
@@ -86,13 +94,13 @@ export function ProjectModal({ project, onClose, labels }: { project: Project; o
         <div className="mt-6 flex flex-wrap items-center gap-2 font-mono text-xs uppercase tracking-widest">
           <span className="rounded-full bg-accent px-3 py-1 text-onaccent">{project.number}</span>
           {project.tags.map((t) => <span key={t} className="rounded-full border border-ink px-3 py-1">{t}</span>)}
-          {project.type === "concept" && <span className="rounded-full bg-sand px-3 py-1">{copy.concept}</span>}
+          <span className="rounded-full bg-sand px-3 py-1">{project.type === "client" ? copy.client : project.type === "own" ? copy.own : copy.concept}</span>
           {project.placeholder && <span className="rounded-full bg-sand px-3 py-1">{site.ui.placeholder}</span>}
         </div>
         <h3 id="project-title" className="mt-4 font-display text-6xl uppercase leading-none md:text-7xl">{project.title}</h3>
         {project.description.trim() && (
           <section className="mt-6">
-            <h4 className="font-mono text-xs uppercase tracking-widest">{copy.challenge}</h4>
+            <h4 className="font-mono text-xs uppercase tracking-widest">{project.type === "own" ? copy.idea : copy.challenge}</h4>
             <p className="mt-2 leading-relaxed opacity-80">{project.description}</p>
           </section>
         )}
@@ -110,7 +118,7 @@ export function ProjectModal({ project, onClose, labels }: { project: Project; o
         )}
         <div className="mt-8 flex flex-wrap gap-3">
           {project.link && (
-            <a href={project.link} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center rounded-full bg-accent px-6 py-3 font-semibold text-onaccent">{copy.visit}</a>
+            <a href={project.link} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center rounded-full bg-accent px-6 py-3 font-semibold text-onaccent">{project.type === "own" ? copy.visitOwn : copy.visit}</a>
           )}
           <a href="#contact" onClick={onClose} className="inline-flex min-h-11 items-center rounded-full border border-ink px-6 py-3 font-semibold transition-colors hover:bg-ink hover:text-paper">{copy.similar}</a>
         </div>

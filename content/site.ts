@@ -33,10 +33,14 @@ export const site = {
     closeProject: "Close project details",
     placeholder: "Placeholder",
     visitProject: "Visit the live store",
+    visitConcept: "Open the live site",
     challenge: "The challenge",
+    idea: "The idea",
     whatIDid: "What I built",
     result: "The result",
     concept: "Independent site study",
+    own: "Concept I designed and built",
+    client: "Client project",
     similarProject: "Start a project like this",
   },
   links: {
@@ -138,8 +142,10 @@ export const site = {
   work: {
     title: "Selected work",
     description:
-      "A selection of independent studies of live products. Each one looks at how the experience guides people from first impression to next step.",
-    cta: "Explore this study",
+      "A client build first, then concept stores and sites I designed and built. Open any of them and try it. Brands, products and prices in the concepts are made up.",
+    cta: "See the project",
+    studyCta: "Explore this study",
+    more: "Show all {n} projects",
   },
   // TODO: Add only verified, publishable results. Empty values are not rendered.
   projectResults: {

@@ -21,6 +21,8 @@ export function generateMetadata(): Metadata {
 }
 
 export default function FrenchShopifyPage() {
-  const projects = visibleProjects().filter((project) => project.tags.includes("Shopify"));
+  const projects = visibleProjects()
+    .filter((project) => project.tags.includes("Shopify"))
+    .map((project) => ({ ...project, ...project.fr }));
   return <ShopifyLanding locale="fr" projects={projects} />;
 }

@@ -96,6 +96,10 @@ export const shopifyModal: Record<"en" | "fr", ProjectModalLabels> = {
     did: "What I built",
     result: "The result",
     concept: "Concept / redesign",
+    own: "Concept I designed and built",
+    client: "Client project",
+    visitOwn: "Open the live site",
+    idea: "The idea",
   },
   fr: {
     close: "Fermer le détail du projet",
@@ -105,6 +109,10 @@ export const shopifyModal: Record<"en" | "fr", ProjectModalLabels> = {
     did: "Ce que j'ai construit",
     result: "Le résultat",
     concept: "Concept / refonte",
+    own: "Concept que j'ai conçu et développé",
+    client: "Projet client",
+    visitOwn: "Ouvrir le site",
+    idea: "L'idée",
   },
 };
 
